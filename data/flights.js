@@ -37,7 +37,7 @@ for (let week = 0; week < numberOfWeeks; week++) {
     // Sunday
     const sunday = addDays(weekStart, 6);
 
-    // Sydney prestige service - Friday outbound, Sunday return
+
     generatedFlights.push({
         id: `DFA101-${formatDate(friday)}`,
         flightNumber: "DFA101",
@@ -74,7 +74,7 @@ for (let week = 0; week < numberOfWeeks; week++) {
         price: 1200,
     });
 
-    // Rotorua shuttle - twice every weekday, each way
+
     const weekdays = [monday, tuesday, wednesday, thursday, friday];
 
     weekdays.forEach((day) => {
@@ -153,7 +153,7 @@ for (let week = 0; week < numberOfWeeks; week++) {
         });
     });
 
-    // Great Barrier Island / Claris
+
     const greatBarrierOutboundDays = [monday, wednesday, friday];
     const greatBarrierReturnDays = [tuesday, thursday, saturday];
 
@@ -201,7 +201,7 @@ for (let week = 0; week < numberOfWeeks; week++) {
         });
     });
 
-    // Chatham Islands / Tuuta
+
     const chathamOutboundDays = [tuesday, friday];
     const chathamReturnDays = [wednesday, saturday];
 
@@ -249,7 +249,7 @@ for (let week = 0; week < numberOfWeeks; week++) {
         });
     });
 
-    // Lake Tekapo - Monday outbound, Tuesday return
+    // Lake Tekapo
     generatedFlights.push({
         id: `DFA501-${formatDate(monday)}`,
         flightNumber: "DFA501",

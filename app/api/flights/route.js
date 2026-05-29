@@ -10,20 +10,38 @@ export async function GET() {
             .sort({ departureDate: 1, departureTime: 1 })
             .toArray();
 
-        const flightsWithSeats = await Promise.all(
-            flights.map(async (flight) => {
-                const bookedSeats = await db.collection("bookings").countDocuments({
-                    flightId: flight.id,
-                    status: "confirmed",
-                });
+        const bookingCounts = await db
+            .collection("bookings")
+            .aggregate([
+                {
+                    $match: {
+                        status: "confirmed",
+                    },
+                },
+                {
+                    $group: {
+                        _id: "$flightId",
+                        bookedSeats: { $sum: 1 },
+                    },
+                },
+            ])
+            .toArray();
 
-                return {
-                    ...flight,
-                    bookedSeats,
-                    seatsRemaining: flight.capacity - bookedSeats,
-                };
-            })
-        );
+        const bookingCountMap = {};
+
+        bookingCounts.forEach((booking) => {
+            bookingCountMap[booking._id] = booking.bookedSeats;
+        });
+
+        const flightsWithSeats = flights.map((flight) => {
+            const bookedSeats = bookingCountMap[flight.id] || 0;
+
+            return {
+                ...flight,
+                bookedSeats,
+                seatsRemaining: flight.capacity - bookedSeats,
+            };
+        });
 
         return Response.json(flightsWithSeats);
     } catch (error) {
